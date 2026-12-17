@@ -1,12 +1,12 @@
 module github.com/BRUHItsABunny/gOkHttp-cookiejar
 
-go 1.23.0
+go 1.26.0
 
 require (
 	github.com/BRUHItsABunny/gOkHttp v0.3.12
 	github.com/stretchr/testify v1.8.1
 	github.com/vmihailenco/msgpack/v5 v5.4.1
-	golang.org/x/net v0.38.0
+	golang.org/x/net v0.65.0
 )
 
 require (
@@ -15,6 +15,6 @@ require (
 	github.com/pmezard/go-difflib v1.0.0 // indirect
 	github.com/rogpeppe/go-internal v1.10.0 // indirect
 	github.com/vmihailenco/tagparser/v2 v2.0.0 // indirect
-	golang.org/x/text v0.23.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
