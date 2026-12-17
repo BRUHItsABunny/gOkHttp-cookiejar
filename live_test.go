@@ -1,3 +1,5 @@
+//go:build live
+
 package gokhttp_cookiejar
 
 import (
@@ -5,12 +7,13 @@ import (
 	gokhttp "github.com/BRUHItsABunny/gOkHttp"
 	gokhttp_requests "github.com/BRUHItsABunny/gOkHttp/requests"
 	"github.com/stretchr/testify/require"
+	"path/filepath"
 	"testing"
 	"time"
 )
 
 func TestNewJarOption(t *testing.T) {
-	jar, err := NewCookieJar(".cookies", "", nil)
+	jar, err := NewCookieJar(filepath.Join(t.TempDir(), "cookies"), "", nil)
 	require.NoError(t, err, "cookies.NewCookieJar: errored unexpectedly.")
 
 	// To load cookies from existing .cookies into jar instance
@@ -27,8 +30,9 @@ func TestNewJarOption(t *testing.T) {
 		req, err := gokhttp_requests.MakeGETRequest(context.Background(), "https://github.com")
 		require.NoError(t, err, "requests.MakeGETRequest: errored unexpectedly.")
 
-		_, err = hClient.Do(req)
+		resp, err := hClient.Do(req)
 		require.NoError(t, err, "hClient.Do: errored unexpectedly.")
+		_ = resp.Body.Close()
 
 		time.Sleep(time.Duration(500) * time.Millisecond)
 	}
